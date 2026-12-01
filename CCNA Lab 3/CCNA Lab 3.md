@@ -769,3 +769,48 @@ commands
 >```
 >CER(config)#ip nat inside source list NAT_ACL interface G0/0 overload
 >```
+
+---
+## Security Configurations 
+
+### Port security configurations
+
+>[!NOTE]
+>- configuring on all of the access ports in the following with the configurations 
+>```
+>(config-if-range)#switchport port-security
+>(config-if-range)#switchport port-security mac-address sticky
+>(config-if-range)#switchport port-security violation shutdown
+>(config-if-range)#switchport port-security maximum 1
+>(config-if-range)#switchport port-security aging time 5
+>```
+>- The above commands has been configured on the following devices 
+>	- ASW1
+>	- ASW2
+>	- ASW3
+>	- ASW4
+
+---
+
+### DHCP SNOOPING CONFIGURATION 
+
+>[!warning]
+>cant be configured as the packet tracer doesn't support the ip dhcp snooping on the port channel 
+
+
+### IP ARP inspection CONFIGURATION 
+
+>[!warning]
+>cant be configured as the packet tracer doesn't support the ip dhcp snooping on the port channel and since ip arp inspection cant be configured without dhcp snooping binding table or arp acl 
+
+
+----
+
+## Conclusion 
+
+Finished this lab as far as I could go. Prior to this, the lab got way too big and messy to manage everything from one place, though I managed to solve the main issues I ran into earlier.
+
+I wanted to push further by implementing WLC, tunneling, and IPv6 too, but I ran out of time and the lab had already dragged on for too long. I left out Syslog as well, as it looked like a trunk, VLAN, or overall config issue, and skipped DHCP snooping and ARP inspection due to Packet Tracer limitations on port-channels. Overall, I really enjoyed this lab, most of the issues were resolved with a bit of thinking and checking forums, and it was a great learning experience.
+
+
+
